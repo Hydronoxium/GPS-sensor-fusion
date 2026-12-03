@@ -1,2 +1,2 @@
 # GPS-sensor-fusion
-Smoothing aGPSwalk with sensor fusion.
+Smoothing a GPSwalk with sensor fusion.
