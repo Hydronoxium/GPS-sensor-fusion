@@ -1,0 +1,27 @@
+date,member,tool,what_was_asked,what_was_kept
+19-12-26,Saawanvk,Codex,Inspect the existing project and plan initial setup,Development setup instructions and dependency pins and Git ignore rules added for review
+19-12-26,Saawanvk,Codex,Clarified ownership as Person 1,Scope limited to raw GPS and moving average
+19-12-26,Saawanvk,Codex,Continue Person 1 development,Baseline modules and input checks plus deterministic tests and usage notes added for team review
+19-12-26,Saawanvk,Codex,Continue learning about moving average noise reduction and lag,Conceptual tutoring only with no changes to filter code or submission materials
+19-12-26,Saawanvk,Codex,Shared first viva answer,Interrupted before feedback
+19-12-26,Saawanvk,Codex,Check answers to moving average questions 1 to 4,Conceptual feedback on noise assumptions and bias and lag notation
+19-12-26,Saawanvk,Codex,Review viva answer on moving averages during sharp turns,Conceptual feedback on corner cutting and delay
+19-12-26,Saawanvk,Codex,Acknowledged viva feedback,No new material
+19-12-26,Saawanvk,Codex,Explain 2D RMSE and prepare window sensitivity code,Person 1 sweep script and deterministic tests and usage notes for review
+19-12-26,Saawanvk,Codex,Check five RMSE and mean Euclidean error viva answers,Conceptual feedback and arithmetic check only
+19-12-26,Saawanvk,Codex,Continue with baseline complexity and benchmarking,Timing harness and simulated clock tests plus usage notes for review
+20-12-26,Saawanvk,Codex,Review seven complexity and timing viva answers,Conceptual feedback on growth rates and evidence for runtime claims
+20-12-26,Saawanvk,Codex,Continue with a walkthrough of the three baseline source files,Conceptual explanation of input validation and rolling buffer updates only
+20-12-26,Saawanvk,Codex,Prepare baseline for a later push,Local branch and test review only
+20-12-26,Saawanvk,Codex,Continue preparation,Remote check interrupted before completion
+20-12-26,Saawanvk,Codex,Continue project without pushing,Dataset screening notes and baseline input checks with tests
+20-12-26,Saawanvk,Codex,Continue local real-data preparation without pushing,NCLT source links and local downloads plus provisional GPS and reference preprocessing with validation tests only
+20-12-26,Saawanvk,Codex,Prepare baseline visualization code,Local plotting command and non-rendering tests and usage notes for team review
+20-12-26,Saawanvk,Codex,Continue with baseline stress testing,Controlled GPS stress script with checkpoint delay definition and deterministic unit tests for review
+20-12-26,Saawanvk,Codex,Continue after the stress testing step,Turn interrupted before additional work
+20-12-26,Saawanvk,Codex,Continue with Person 1 reproducibility and review,One-command runner with checks and documentation for team review
+20-12-26,Saawanvk,Codex,Continue baseline reproducibility work,Read-only saved-run consistency checks and deterministic tests for review
+20-12-26,Saawanvk,Codex,Proceed to the first Person 1 run,Local readiness check and PowerShell invocation for student execution
+20-12-26,Saawanvk,Codex,Verify user-completed run01,Read-only checks of CSV consistency and file completeness and PNG integrity
+20-12-26,Saawanvk,Codex,Continue local repository review,Clean checkout checks and baseline integration instructions
+20-12-26,Saawanvk,Codex,Continue after repository review,Local commit preparation and baseline test checks without pushing
