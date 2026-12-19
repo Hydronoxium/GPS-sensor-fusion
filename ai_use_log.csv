@@ -1,1 +1,22 @@
 date,member,tool,what_was_asked,what_was_kept
+2026-12-19,Person 2,OpenAI Codex,Inspect the project files,Request interrupted before a review was delivered
+2026-12-19,Person 2,OpenAI Codex,Review the repository contents,Repository inventory provided in chat only
+2026-12-19,Person 2,OpenAI Codex,Compare the workspace with the AI255 handover and plan initial development,Workspace audit and Person 2 plan in chat plus this AI-use log
+2026-12-19,Person 2,OpenAI Codex,Set up shared dependencies and ignore rules and README instructions,requirements.txt and .gitignore and README.md
+2026-12-19,Person 2,OpenAI Codex,Proceed with dataset research and the shared input format,Dataset source notes and NCLT file checks in data/raw/README.md plus proposed interface in integration/README.md and root README links
+2026-12-19,Person 2,OpenAI Codex,Continue with alpha-beta mathematical tutoring,Concept explanation and practice example in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my 2D alpha-beta practice answers,Feedback and a state transition matrix exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my state transition matrix for a two-second interval,Prediction notation and GPS observation matrix exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my GPS observation matrix and dimension reasoning,State vector dimension feedback and a gain matrix exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my gain matrix dimensions and symbolic and numerical forms,Practice calculation check and a follow-up on unequal time steps in chat only
+2026-12-19,Person 2,OpenAI Codex,Review my answers on gain limits and timing and sharp turns,Concept feedback and a sharp-turn practice example in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my sharp-turn updates and gain trade-off,Arithmetic feedback and a one-axis stability exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my three error propagation matrices,Identity matrix correction and eigenvalue practice prompt in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my characteristic matrix and determinant and quadratic,Algebra feedback and a fixed-interval stability exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my three stability inequalities,Feedback on the fixed-interval gain bounds and a boundary exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Review my gain classifications and overshoot and stress testing answers,Boundary case feedback and a NumPy implementation exercise in chat only
+2026-12-20,Person 2,OpenAI Codex,Implement the two-dimensional alpha-beta filter,NumPy implementation in person_2_alpha_beta/src/alpha_beta.py and local correctness checks
+2026-12-20,Person 2,OpenAI Codex,Prepare gain sensitivity and stability and runtime experiments,Person 2 experiment runner and usage instructions with local checks only
+2026-12-20,Person 2,OpenAI Codex,Check whether my Person 2 responsibilities are complete,Completion checklist in chat only
+2026-12-20,Person 2,OpenAI Codex,Check the alpha-beta implementation against a library and explain complexity,FilterPy validation script and setup instructions plus complexity tutoring in chat
+2026-12-20,Person 2,OpenAI Codex,Publish the project work on a separate Git branch,Prepared feature/alpha-beta from the latest origin/main with the shared setup and Person 2 files
