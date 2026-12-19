@@ -354,3 +354,76 @@ def run_filter(
         innovations=innovations,
         kalman_gains=kalman_gains,
     )
+
+
+def run_filter_standard(
+    gps: np.ndarray,
+    *,
+    acceleration: np.ndarray | None = None,
+    process_noise_std: float = 1.0,
+    gps_noise_std: float = 3.0,
+    Q: np.ndarray | None = None,
+    R: np.ndarray | None = None,
+    initial_velocity: tuple[float, float] = (0.0, 0.0),
+    initial_pos_var: float = 10.0,
+    initial_vel_var: float = 10.0,
+    accel_bias: tuple[float, float] = (0.0, 0.0),
+) -> dict[str, Any]:
+    """Shared integration/README.md contract returning dict outputs.
+
+    Enforces strict continuous-segment validation:
+    - `gps` must be nonempty shape (N, 3) finite float64 [t, x_east, y_north]
+      with strictly increasing timestamps.
+    - `acceleration` (when provided) must be nonempty shape (M, 3) finite
+      float64 [t, ax_east, ay_north] with strictly increasing timestamps and
+      a sample at or before `gps[0, 0]` (no future sample backfilling).
+    """
+    fixes = np.asarray(gps)
+    if fixes.ndim != 2 or fixes.shape[1] != 3 or len(fixes) == 0:
+        raise ValueError("Expected a nonempty GPS array with shape (N, 3).")
+    if fixes.dtype.kind not in "iuf":
+        raise ValueError("GPS timestamps and positions must be real numbers.")
+    fixes = np.array(fixes, dtype=np.float64, copy=True)
+    if not np.isfinite(fixes).all():
+        raise ValueError("GPS timestamps and positions must be finite.")
+    if np.any(fixes[1:, 0] <= fixes[:-1, 0]):
+        raise ValueError("GPS timestamps must be strictly increasing.")
+
+    accel_clean = None
+    if acceleration is not None:
+        acc = np.asarray(acceleration)
+        if acc.ndim != 2 or acc.shape[1] != 3 or len(acc) == 0:
+            raise ValueError("Expected a nonempty acceleration array with shape (M, 3).")
+        if acc.dtype.kind not in "iuf":
+            raise ValueError("Acceleration timestamps and values must be real numbers.")
+        acc = np.array(acc, dtype=np.float64, copy=True)
+        if not np.isfinite(acc).all():
+            raise ValueError("Acceleration timestamps and values must be finite.")
+        if np.any(acc[1:, 0] <= acc[:-1, 0]):
+            raise ValueError("Acceleration timestamps must be strictly increasing.")
+        if len(fixes) > 1 and acc[0, 0] > fixes[0, 0]:
+            raise ValueError(
+                "Acceleration must include a sample at or before the first GPS fix "
+                "(no future sample backfilling)."
+            )
+        accel_clean = acc
+
+    result = run_filter(
+        fixes,
+        accel_data=accel_clean,
+        process_noise_std=process_noise_std,
+        gps_noise_std=gps_noise_std,
+        Q=Q,
+        R=R,
+        initial_velocity=initial_velocity,
+        initial_pos_var=initial_pos_var,
+        initial_vel_var=initial_vel_var,
+        accel_bias=accel_bias,
+        return_diagnostics=True,
+    )
+    return {
+        "timestamps": result.timestamps,
+        "positions": result.positions,
+        "velocities": result.velocities,
+        "diagnostics": result,
+    }

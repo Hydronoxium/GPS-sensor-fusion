@@ -27,3 +27,20 @@ def run_filter(data, *, window):
         # During startup only i + 1 measurements exist.
         position[:] = total / min(i + 1, window)
     return result
+
+
+def run_filter_standard(gps, *, window, acceleration=None):
+    """Shared integration/README.md contract returning dict outputs.
+
+    Expects a nonempty (N, 3) array [timestamp, x_east, y_north].
+    """
+    if acceleration is not None:
+        raise ValueError("The moving average baseline accepts GPS measurements only.")
+    track = run_filter(gps, window=window)
+    if len(track) == 0:
+        raise ValueError("Expected a nonempty GPS array with shape (N, 3).")
+    return {
+        "timestamps": track[:, 0].copy(),
+        "positions": track[:, 1:].copy(),
+        "velocities": None,
+    }
