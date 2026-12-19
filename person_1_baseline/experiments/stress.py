@@ -57,17 +57,32 @@ def crossing(track):
     return t0 + (CHECKPOINT - y0) * (t1 - t0) / (y1 - y0)
 
 
+def noise_variance(track, clean_track, start):
+    """Estimate variance about the known zero mean on a common full-window interval."""
+    # Subtraction cancels the motion response, including the filter's own delay.
+    delta = track[start:, 1:] - clean_track[start:, 1:]
+    if not len(delta):
+        return dict(noise_samples=0, noise_var_n_m2=None, noise_var_e_m2=None)
+    north, east = np.mean(delta**2, axis=0)
+    return dict(noise_samples=len(delta), noise_var_n_m2=north, noise_var_e_m2=east)
+
+
 def evaluate(name, truth, gps, sigma, seed, windows):
     # The same timestamps and event interval apply to all estimates.
     mask = (truth[:, 0] >= EVENT) & (truth[:, 0] < EVENT + RAMP)
+    windows = tuple(windows)
+    start = max(windows, default=1) - 1
     control = name == "turn" and sigma == 0
     target = crossing(truth) if control else None
     for window in (None, *windows):
         if window is None:
             method, track = "raw_gps", raw_gps.run_filter(gps)
+            clean = truth
         else:
             method = "moving_average"
             track = moving_average.run_filter(gps, window=window)
+            # Clean samples are used only for this synthetic diagnostic.
+            clean = moving_average.run_filter(truth, window=window)
         rmse, mean = position_errors(track[:, 1:], truth[:, 1:])
         local, _ = position_errors(track[mask, 1:], truth[mask, 1:])
         reached = crossing(track) if control else None
@@ -76,7 +91,8 @@ def evaluate(name, truth, gps, sigma, seed, windows):
                    samples=len(track), rmse_m=rmse, mean_error_m=mean,
                    interval_rmse_m=local, checkpoint_delay_s=lag,
                    checkpoint_status=("measured" if lag is not None else
-                                      "unreached" if control else "not_applicable"))
+                                      "unreached" if control else "not_applicable"),
+                   **noise_variance(track, clean, start))
 
 
 def cases(args):
@@ -116,6 +132,7 @@ def main(argv=None):
 
     args.output.mkdir(parents=True, exist_ok=False)
     settings = dict(vars(args), numpy=np.__version__, routes=ROUTES, hz=HZ,
+                    noise_start_index=max(args.windows) - 1,
                     duration_s=DURATION, event_s=EVENT, ramp_s=RAMP, speed_mps=SPEED,
                     radius_m=RADIUS, acceleration_mps2=ACCEL, checkpoint_m=CHECKPOINT)
     (args.output / "config.json").write_text(json.dumps(settings, default=str, indent=2),

@@ -88,6 +88,18 @@ def check_runtime(records, config):
                 "runtime.csv: inconsistent log slope")
 
 
+def check_noise(row, count, sigma):
+    checked(int(row["noise_samples"]) == count, "stress.csv: noise sample count mismatch")
+    for field in ("noise_var_n_m2", "noise_var_e_m2"):
+        if count == 0:
+            checked(row[field] == "", "stress.csv: expected blank variance")
+            continue
+        value = float(row[field])
+        checked(np.isfinite(value) and value >= 0, "stress.csv: invalid noise variance")
+        if sigma == 0:
+            checked(value == 0, "stress.csv: clean control has noise")
+
+
 def check_stress(records, config):
     seeds = config["seeds"]
     expected = {(route, seed, sigma, w)
@@ -98,8 +110,14 @@ def check_stress(records, config):
         return row["route"], int(row["seed"]), float(row["sigma_m"]), method(row)
 
     data = indexed(records, key, expected, "stress.csv")
+    count = config["duration_s"] * config["hz"] + 1
+    # Earlier runs omit this setting and have no noise columns.
+    start = config.get("noise_start_index")
+    if start is not None:
+        checked(start == max(config["windows"]) - 1, "stress.csv: invalid noise start")
     for (route, seed, sigma, w), row in data.items():
-        count = config["duration_s"] * config["hz"] + 1
+        if start is not None:
+            check_noise(row, max(0, count - start), sigma)
         errors(row, count)
         local = float(row["interval_rmse_m"])
         checked(np.isfinite(local) and local >= 0, "stress.csv: invalid interval error")
@@ -113,6 +131,8 @@ def check_stress(records, config):
             raw = data[route, seed, sigma, None]
             fields = ("rmse_m", "mean_error_m", "interval_rmse_m", "checkpoint_status",
                       "checkpoint_delay_s")
+            if start is not None:
+                fields += ("noise_var_n_m2", "noise_var_e_m2")
             checked(all(row[k] == raw[k] for k in fields), "stress.csv: window 1 mismatch")
 
 

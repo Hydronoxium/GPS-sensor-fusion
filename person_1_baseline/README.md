@@ -217,3 +217,24 @@ Subtract reference time from estimate time, interpolating linearly between
 adjacent samples. This measures response at that location, not general filter
 delay. Check checkpoint_status before using blank delays. Never count an
 unreached crossing as zero. The script does not rank methods or select a window.
+
+### Synthetic noise diagnostics
+
+For each baseline the stress script subtracts its clean-route output from
+its noisy-route output at the same timestamps. The clean output is used for
+diagnostics only. Position RMSE still compares against the original truth.
+The noise columns do not apply to real GPS with unknown bias.
+
+- `noise_var_n_m2` and `noise_var_e_m2` record the mean squared differences
+  on each axis in square metres. The injected noise has known mean zero and
+  both baselines are linear, so the reference mean for this variance estimate
+  is zero. These are finite-run estimates, not theoretical predictions.
+- `noise_samples` counts rows from `max(windows) - 1` (zero based) to the
+  end for every method. If the largest window never fills, both variances
+  are blank. Accuracy metrics retain their original intervals.
+- Adjacent rolling outputs share measurements. Do not treat them as independent
+  trials. Compare like seeds and noise levels, and remember that different
+  routes reuse the same noise draws.
+
+Earlier stress files without these fields remain readable. For a separate
+stress-only run use the command above with a fresh output folder.

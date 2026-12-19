@@ -56,3 +56,26 @@ def test_reject_invalid_config(monkeypatch, params):
     with pytest.raises(SystemExit) as exc:
         stress.main()
     assert exc.value.code == 2
+
+
+def test_noise_is_separate_from_turn_lag_and_uses_shared_interval():
+    track = np.array([[20., 0, 0], [21, 0, 3], [22, 0, 9]])
+    clean = list(stress.evaluate("turn", track, track, 0, 42, [2, 1]))
+    assert clean[1]["rmse_m"] > 0
+    assert clean[1]["noise_var_e_m2"] == 0
+    noisy = track.copy()
+    noisy[:, 1:] += [[2, 0], [-2, 2], [2, -2]]
+    raw, avg, identity = stress.evaluate("turn", track, noisy, 1, 42, [2, 1])
+    assert all(row["noise_samples"] == 2 for row in (raw, avg, identity))
+    assert raw["noise_var_n_m2"] == identity["noise_var_n_m2"] == 4
+    assert raw["noise_var_e_m2"] == 4
+    assert avg["noise_var_n_m2"] == 0
+    assert avg["noise_var_e_m2"] == 0.5
+
+
+def test_oversized_window_keeps_scores_but_omits_noise_for_every_method():
+    track = np.array([[20., 0, 0], [21, 1, 0]])
+    for row in stress.evaluate("straight", track, track, 0, 42, [1, 3]):
+        assert row["samples"] == 2
+        assert row["noise_samples"] == 0
+        assert row["noise_var_n_m2"] is None and row["noise_var_e_m2"] is None

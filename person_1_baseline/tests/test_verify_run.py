@@ -27,7 +27,7 @@ def example(tmp_path):
     times = visualize.benchmark(config["sizes"], 2, 2, clock=iter(range(40)).__next__)
     visualize.save_rows(pilot / "runtime.csv", times)
     settings = dict(seeds=[4, 5], routes=["turn"], noise=[0, 1], windows=[1, 2],
-                    duration_s=1, hz=1)
+                    duration_s=1, hz=1, noise_start_index=1)
     (tmp_path / "stress/config.json").write_text(json.dumps(settings))
     turn = np.array([[20., 0, 0], [21, 0, 12]])
     records = []
@@ -53,6 +53,9 @@ def test_read_only_roundtrip(example):
     ("pilot/sensitivity.csv", "rmse_m", "nan", "error summary"),
     ("pilot/runtime.csv", "median_log_slope", "9", "log slope"),
     ("pilot/runtime.csv", "repeats", "7", "repetition count"),
+    ("stress/stress.csv", "noise_samples", "2", "noise sample count mismatch"),
+    ("stress/stress.csv", "noise_var_n_m2", "-1", "invalid noise variance"),
+    ("stress/stress.csv", "noise_var_e_m2", "1", "clean control has noise"),
     ("stress/stress.csv", "checkpoint_status", "not_applicable", "invalid checkpoint"),
     ("stress/stress.csv", "interval_rmse_m", "2", "window 1 mismatch"),
 ])
