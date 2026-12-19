@@ -1,57 +1,46 @@
-# GPS-sensor-fusion
-Constant-velocity Kalman filter fusing GPS and accelerometer vs α–β filter vs moving average vs raw GPS. Compare path error against a known route,lag,sensitivity to the Q and R settings, and cost per step.
+# GPS sensor fusion and filtering
 
-## Development setup
+Compare raw GPS, a causal moving average, an α–β filter, and a constant-velocity Kalman filter fusing GPS and horizontal acceleration. The study measures path error against a known route, lag, sensitivity to filter parameters (window size, α/β, Q/R), and computational cost per step.
 
-[Person 1](person_1_baseline/README.md) provides the raw GPS and rolling mean
-baselines, test suite and pilot runner. The root run_all.py is reserved for the
-four-method comparison and is currently empty.
+## Standardized Interface & Coordinate Frame
 
-Use Python 3.12 (local setup checked with 3.12.10). From the repository root
-in PowerShell, skip the first command if a 3.12 virtual environment already exists.
+All four methods and shared preprocessing follow the contract in [integration/README.md](integration/README.md):
 
-```powershell
-py -3.12 -m venv .venv
-.\.venv\Scripts\python.exe -m pip install -r requirements.txt
-.\.venv\Scripts\python.exe -m pip check
-.\.venv\Scripts\python.exe -c "import numpy, matplotlib, pytest"
+- **Coordinate frame**: Local horizontal ENU metres with **`x = east, y = north`**.
+- **Timestamps**: Strictly increasing elapsed seconds (`float64`) from a shared integer origin.
+- **Filter API**: `run_filter(gps, *, acceleration=None, **params)` returning a dict with `timestamps (N,)`, `positions (N, 2)`, and `velocities (N, 2) | None`.
+- **No reference leakage**: Filters never receive ground-truth timestamps, poses, or validity flags.
+
+## Local Setup
+
+```bash
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m pip check
 ```
 
-For macOS or Linux, create the environment with `python3.12 -m venv .venv`
-and use `.venv/bin/python` for the remaining commands. In your editor select
-the Python interpreter inside .venv. Only direct dependencies are pinned.
+On Windows PowerShell use `.venv\Scripts\python.exe`. Core methods use only Python and NumPy; Matplotlib is used for figures and pytest for tests.
 
-## Check a fresh checkout
+## Quick Start
 
-The baseline tests run without the NCLT downloads or any saved results.
-From the repository root with the virtual environment activated, run
+```bash
+# Run the full test suite (no NCLT download required)
+.venv/bin/python -m pytest -q
 
-```powershell
-python -m pytest -q person_1_baseline/tests
+# Run the unified 4-method comparison + benchmarks + plots (synthetic demo by default)
+.venv/bin/python run_all.py
+
+# Run on processed NCLT data once downloaded to data/raw/nclt/2012-01-08/
+.venv/bin/python run_all.py --mode nclt
 ```
 
-For the real-data pilot, follow the [NCLT setup and handoff](person_1_baseline/docs/real_data.md)
-and run `python -m person_1_baseline.run_all --check-only` first. See the
-[Person 1 runner](person_1_baseline/README.md#reproduce-the-person-1-experiments)
-for the full experiment command. Input files and generated results stay local.
+## Team Ownership
 
-## Working together
+| Owner | Directory | Responsibility | Branch |
+| --- | --- | --- | --- |
+| Person 1 | `person_1_baseline/` | Raw GPS and rolling mean | `feature/baseline` |
+| Person 2 | `person_2_alpha_beta/` | 2D α–β tracking and gain sensitivity | `feature/alpha-beta` |
+| Person 3 | `person_3_kalman/` | GPS and accelerometer fusion, Q/R sensitivity | `feature/kalman` |
+| Person 4 | `person_4_evaluation/` | Data preparation, shared preprocessing, metrics, benchmarks & integration | `feature/evaluation` |
 
-| Directory | Responsibility | Suggested branch |
-| --- | --- | --- |
-| person_1_baseline | Raw GPS and rolling mean | feature/baseline |
-| person_2_alpha_beta | Position and velocity tracking | feature/alpha-beta |
-| person_3_kalman | GPS and acceleration fusion | feature/kalman |
-| person_4_evaluation | Data preparation, reference trajectory and metrics | feature/evaluation |
-
-Coordinate shared changes through pull requests. Implement core methods with
-Python and NumPy. Use pytest for checks and Matplotlib for team-run figures.
-
-Keep original downloads in `data/raw/` and derived files in `data/processed/`.
-Record source, license, timestamps, coordinate frame and preprocessing before
-comparing methods. Use the same GPS samples, reference and scoring interval.
-Document seeds and parameters for each run. Generated results are ignored locally.
-
-Record each AI interaction in `ai_use_log.csv`. Team members must review and
-test suggestions, write their own derivations, reports and slides, and generate
-and interpret their own experimental outputs.
+See [data/raw/README.md](data/raw/README.md) and [person_4_evaluation/docs/evaluation_protocol.md](person_4_evaluation/docs/evaluation_protocol.md) for dataset provenance and evaluation rules. Record all AI interactions in `ai_use_log.csv`.
