@@ -1,1 +1,58 @@
 date,member,tool,what_was_asked,what_was_kept
+19-12-26,Saawanvk,Codex,Inspect the existing project and plan initial setup,Development setup instructions and dependency pins and Git ignore rules added for review
+19-12-26,Saawanvk,Codex,Clarified ownership as Person 1,Scope limited to raw GPS and moving average
+19-12-26,Saawanvk,Codex,Continue Person 1 development,Baseline modules and input checks plus deterministic tests and usage notes added for team review
+19-12-26,Saawanvk,Codex,Continue learning about moving average noise reduction and lag,Conceptual tutoring only with no changes to filter code or submission materials
+19-12-26,Saawanvk,Codex,Shared first viva answer,Interrupted before feedback
+19-12-26,Saawanvk,Codex,Check answers to moving average questions 1 to 4,Conceptual feedback on noise assumptions and bias and lag notation
+19-12-26,Saawanvk,Codex,Review viva answer on moving averages during sharp turns,Conceptual feedback on corner cutting and delay
+19-12-26,Saawanvk,Codex,Acknowledged viva feedback,No new material
+19-12-26,Saawanvk,Codex,Explain 2D RMSE and prepare window sensitivity code,Person 1 sweep script and deterministic tests and usage notes for review
+19-12-26,Saawanvk,Codex,Check five RMSE and mean Euclidean error viva answers,Conceptual feedback and arithmetic check only
+19-12-26,Saawanvk,Codex,Continue with baseline complexity and benchmarking,Timing harness and simulated clock tests plus usage notes for review
+20-12-26,Saawanvk,Codex,Review seven complexity and timing viva answers,Conceptual feedback on growth rates and evidence for runtime claims
+20-12-26,Saawanvk,Codex,Continue with a walkthrough of the three baseline source files,Conceptual explanation of input validation and rolling buffer updates only
+20-12-26,Saawanvk,Codex,Prepare baseline for a later push,Local branch and test review only
+20-12-26,Saawanvk,Codex,Continue preparation,Remote check interrupted before completion
+20-12-26,Saawanvk,Codex,Continue project without pushing,Dataset screening notes and baseline input checks with tests
+20-12-26,Saawanvk,Codex,Continue local real-data preparation without pushing,NCLT source links and local downloads plus provisional GPS and reference preprocessing with validation tests only
+20-12-26,Saawanvk,Codex,Prepare baseline visualization code,Local plotting command and non-rendering tests and usage notes for team review
+20-12-26,Saawanvk,Codex,Continue with baseline stress testing,Controlled GPS stress script with checkpoint delay definition and deterministic unit tests for review
+20-12-26,Saawanvk,Codex,Continue after the stress testing step,Turn interrupted before additional work
+20-12-26,Saawanvk,Codex,Continue with Person 1 reproducibility and review,One-command runner with checks and documentation for team review
+20-12-26,Saawanvk,Codex,Continue baseline reproducibility work,Read-only saved-run consistency checks and deterministic tests for review
+20-12-26,Saawanvk,Codex,Proceed to the first Person 1 run,Local readiness check and PowerShell invocation for student execution
+20-12-26,Saawanvk,Codex,Verify user-completed run01,Read-only checks of CSV consistency and file completeness and PNG integrity
+20-12-26,Saawanvk,Codex,Continue local repository review,Clean checkout checks and baseline integration instructions
+20-12-26,Saawanvk,Codex,Continue after repository review,Local commit preparation and baseline test checks without pushing
+20-12-26,Saawanvk,Codex,Continue reviewing Person 1 requirements,Synthetic noise variance diagnostics and deterministic checks for team review
+20-12-26,Saawanvk,Codex,Push only feature/baseline,Branch-scoped Git publishing and verification
+2026-12-19,Person 2,OpenAI Codex,Inspect the project files,Request interrupted before a review was delivered
+2026-12-19,Person 2,OpenAI Codex,Review the repository contents,Repository inventory provided in chat only
+2026-12-19,Person 2,OpenAI Codex,Compare the workspace with the AI255 handover and plan initial development,Workspace audit and Person 2 plan in chat plus this AI-use log
+2026-12-19,Person 2,OpenAI Codex,Set up shared dependencies and ignore rules and README instructions,requirements.txt and .gitignore and README.md
+2026-12-19,Person 2,OpenAI Codex,Proceed with dataset research and the shared input format,Dataset source notes and NCLT file checks in data/raw/README.md plus proposed interface in integration/README.md and root README links
+2026-12-19,Person 2,OpenAI Codex,Continue with alpha-beta mathematical tutoring,Concept explanation and practice example in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my 2D alpha-beta practice answers,Feedback and a state transition matrix exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my state transition matrix for a two-second interval,Prediction notation and GPS observation matrix exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my GPS observation matrix and dimension reasoning,State vector dimension feedback and a gain matrix exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my gain matrix dimensions and symbolic and numerical forms,Practice calculation check and a follow-up on unequal time steps in chat only
+2026-12-19,Person 2,OpenAI Codex,Review my answers on gain limits and timing and sharp turns,Concept feedback and a sharp-turn practice example in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my sharp-turn updates and gain trade-off,Arithmetic feedback and a one-axis stability exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my three error propagation matrices,Identity matrix correction and eigenvalue practice prompt in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my characteristic matrix and determinant and quadratic,Algebra feedback and a fixed-interval stability exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Check my three stability inequalities,Feedback on the fixed-interval gain bounds and a boundary exercise in chat only
+2026-12-19,Person 2,OpenAI Codex,Review my gain classifications and overshoot and stress testing answers,Boundary case feedback and a NumPy implementation exercise in chat only
+2026-12-20,Person 2,OpenAI Codex,Implement the two-dimensional alpha-beta filter,NumPy implementation in person_2_alpha_beta/src/alpha_beta.py and local correctness checks
+2026-12-20,Person 2,OpenAI Codex,Prepare gain sensitivity and stability and runtime experiments,Person 2 experiment runner and usage instructions with local checks only
+2026-12-20,Person 2,OpenAI Codex,Check whether my Person 2 responsibilities are complete,Completion checklist in chat only
+2026-12-20,Person 2,OpenAI Codex,Check the alpha-beta implementation against a library and explain complexity,FilterPy validation script and setup instructions plus complexity tutoring in chat
+2026-12-20,Person 2,OpenAI Codex,Publish the project work on a separate Git branch,Prepared feature/alpha-beta from the latest origin/main with the shared setup and Person 2 files
+2026-12-19,Person 3,Antigravity,"Create repository directory structure, initialize CSV header in ai_use_log.csv, and set up feature/kalman branch","Repository directory layout, ai_use_log.csv header on main, and feature/kalman branch"
+2026-12-19,Person 3,Antigravity,"Implement first-principles NumPy Constant-Velocity Kalman Filter and unit tests for deterministic, multi-rate, and NaN dropout cases","person_3_kalman/src/kalman_filter.py and person_3_kalman/experiments/test_kalman_filter.py (6/6 tests passing)"
+2026-12-19,Person 3,Antigravity,"Create Q/R sensitivity grid, sharp-turn mismatch, and accelerometer bias stress-test script","person_3_kalman/experiments/qr_sensitivity.py and generated CSV/plots in person_3_kalman/results/"
+2026-12-19,Person 3,Antigravity,"Create runtime and log-log empirical complexity benchmark for Kalman filter across 6 input sizes","person_3_kalman/experiments/complexity_benchmark.py and complexity_benchmark.csv / log-log plot"
+2026-12-19,Person 3,Antigravity,"Create small-case numerical validation comparing Kalman filter against independent SciPy-linalg reference","validation/library_comparison.py (passed with max_abs_diff 4.441e-16)"
+2026-12-19,Person 3,Antigravity,"Check user-written mathematical derivation for consistency with code and clean up Pandoc LaTeX syntax for GitHub Markdown","person_3_kalman/docs/mathematical_derivation.md with cleaned GitHub Markdown math"
+2026-12-20,Person 4,Antigravity,"Analyze all branches, merge teammate branches onto feature/evaluation, standardize filter interfaces and ENU frame, implement common/ data layer, person_4_evaluation/ metrics/evaluator/plots/tests, benchmarks/, and integration/main.py + run_all.py","Merged feature/baseline, feature/alpha-beta, and feature/kalman; added run_filter_standard adapters in Person 1 and Person 3; implemented common/, person_4_evaluation/, benchmarks/, integration/main.py, run_all.py (100/100 pytest tests passing)"
+2026-12-20,Person 3,Antigravity,"Create NCLT ENU + MS25 IMU extraction script, filter sub-50ms GPS burst duplicates, and run 4-method evaluation on real NCLT data","person_3_kalman/experiments/prepare_nclt_enu.py and clean 4-method NCLT evaluation run"
